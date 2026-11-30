@@ -39,7 +39,7 @@ const queue: Entry[] = [
   ...testimonials.map((t) => entry(t.avatar, SIZES.avatar)),
   ...insights.map((b) => entry(b.image, SIZES.blog)),
   ...trailImages.map((i) => entry(i, SIZES.trail, LOW_QUALITY)),
-  entry(images.footer, SIZES.footer, LOW_QUALITY),
+  // The footer wordmark photo loads itself as the footer approaches.
 ]
 
 /**

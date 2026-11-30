@@ -1,12 +1,13 @@
 import React from "react"
-import Image from "next/image"
+import { getImageProps } from "next/image"
 import Link from "next/link"
 import { ArrowUp } from "lucide-react"
 
 import { brand, images, navLinks } from "@/lib/site-data"
-import { LOW_QUALITY, SIZES } from "@/lib/image-sizes"
+import { LOW_QUALITY } from "@/lib/image-sizes"
 
 import { BrokerageLink } from "./BrokerageLink"
+import { FooterWordmark } from "./FooterWordmark"
 import { InstagramLogo } from "./InstagramLogo"
 import { NewsletterForm } from "./NewsletterForm"
 
@@ -26,6 +27,16 @@ function Column({
 }
 
 const linkClass = "transition-colors hover:text-neutral-400"
+
+// Optimized URL of the wordmark photo, for use as a CSS background.
+const {
+  props: { src: wordmarkPhoto },
+} = getImageProps({
+  src: images.footer,
+  alt: "",
+  width: 1920,
+  quality: LOW_QUALITY,
+})
 
 const Footer = () => {
   return (
@@ -99,25 +110,7 @@ const Footer = () => {
 
         {/* Giant wordmark with the skyline photo showing through the letters:
             white text on an ink layer, multiplied over the photo. */}
-        {/* A size container: the wordmark is sized to this box's width (cqw),
-            not the screen, so it always fits — it used to overflow and clip
-            the final S, worst on wide screens. */}
-        <div
-          aria-hidden
-          className="@container relative overflow-hidden select-none"
-        >
-          <Image
-            src={images.footer}
-            alt=""
-            fill
-            sizes={SIZES.footer}
-            quality={LOW_QUALITY}
-            className="object-cover object-[50%_42%]"
-          />
-          <p className="relative bg-ink text-center text-[11.8cqw] leading-[0.85] font-bold tracking-[-0.05em] whitespace-nowrap text-paper mix-blend-multiply">
-            {brand.wordmark}
-          </p>
-        </div>
+        <FooterWordmark text={brand.wordmark} photo={wordmarkPhoto} />
 
         <div className="mt-10 flex flex-col-reverse gap-4 border-t border-white/10 pt-6 text-sm text-neutral-500 md:flex-row md:items-center md:justify-between">
           <p>

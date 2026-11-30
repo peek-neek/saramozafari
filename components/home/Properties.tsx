@@ -38,7 +38,7 @@ export function Properties() {
                 <p className="text-lg leading-relaxed text-neutral-300">
                   Current listings and recent sales from across the GTA — from
                   family homes in York Region to renovated condos. Every listing
-                  is one Sara would walk you through herself.
+                  is one I would walk you through myself.
                 </p>
               </Reveal>
             </div>

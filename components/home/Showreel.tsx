@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useSyncExternalStore } from "react"
 import Image from "next/image"
 import {
   useInView,
@@ -15,17 +15,42 @@ import { Play } from "lucide-react"
 import { InstagramLogo } from "@/components/globals/InstagramLogo"
 import { QUALITY, SIZES } from "@/lib/image-sizes"
 import { brand, reel } from "@/lib/site-data"
+import { cn } from "@/lib/utils"
 
-// Grid placement for the 5 tiles on a 12-column × 3-row grid: full-height
-// columns either side, three stacked in the middle. Tile 2 sits dead centre
-// so scaling the whole grid from its centre starts "zoomed in" on that tile.
-const TILE_AREAS = [
-  "1 / 1 / 4 / 5",
-  "1 / 5 / 2 / 9",
-  "2 / 5 / 3 / 9",
-  "3 / 5 / 4 / 9",
-  "1 / 9 / 4 / 13",
+// Desktop: the 5 tiles on a 12-column × 3-row grid — full-height columns
+// either side, three stacked in the middle. Phones: just that middle column,
+// three full-width tiles stacked (the side columns are hidden and never load).
+// Tile 2 sits dead centre either way, so scaling the whole grid from its
+// centre starts "zoomed in" on that tile. Literal classes so Tailwind sees them.
+const TILE_CLASSES = [
+  "hidden md:block md:[grid-area:1/1/4/5]",
+  "md:[grid-area:1/5/2/9]",
+  "md:[grid-area:2/5/3/9]",
+  "md:[grid-area:3/5/4/9]",
+  "hidden md:block md:[grid-area:1/9/4/13]",
 ]
+/** Tiles shown (and loaded) on phones: the middle column. */
+const PHONE_TILES = new Set([1, 2, 3])
+
+/** Start zoom: enough for the centre tile to fill the screen. On desktop it is
+ *  a third of the width; on phones it's full width but ~40% of the height. */
+const START_SCALE = { desktop: 3.25, phone: 2.6 }
+
+const DESKTOP = "(min-width: 768px)"
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(DESKTOP)
+      mq.addEventListener("change", onChange)
+      return () => mq.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    // Phone-first on the server: the side tiles' posters aren't in the HTML,
+    // so phones never fetch them. Desktop adds them on hydration, long before
+    // the section is reached.
+    () => false
+  )
+}
 
 const ZOOM_END = 0.69
 const TITLE_OUT = [0.69, 0.9] as const
@@ -60,24 +85,39 @@ function Char({
   )
 }
 
-function ReelVideo({ src, play }: { src: string; play: boolean }) {
+function ReelVideo({
+  src,
+  poster,
+  play,
+  shown,
+}: {
+  src: string
+  poster: string
+  /** Section is near: start buffering and play. */
+  play: boolean
+  /** Tile is part of this layout (phones hide the side columns). */
+  shown: boolean
+}) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    if (play) video.play().catch(() => {})
+    if (play && shown) video.play().catch(() => {})
     else video.pause()
-  }, [play])
+  }, [play, shown])
 
   return (
     <video
       ref={ref}
       src={src}
+      // The still frame shows instantly, so the tile is never blank while the
+      // clip buffers. Hidden tiles get no poster and fetch nothing.
+      poster={shown ? poster : undefined}
       muted
       loop
       playsInline
-      preload="none"
+      preload={play && shown ? "auto" : "none"}
       className="absolute inset-0 size-full object-cover"
     />
   )
@@ -85,8 +125,10 @@ function ReelVideo({ src, play }: { src: string; play: boolean }) {
 
 export function Showreel() {
   const ref = useRef<HTMLElement>(null)
-  // Clips are heavy, so only fetch and play them while the section is close.
-  const near = useInView(ref, { margin: "50% 0px" })
+  // Start buffering well before the section arrives (1.5 screens ahead), so
+  // clips are ready by the time they're on screen; pause them once far away.
+  const near = useInView(ref, { margin: "150% 0px" })
+  const isDesktop = useIsDesktop()
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -98,7 +140,11 @@ export function Showreel() {
     mass: 0.4,
   })
 
-  const gridScale = useTransform(progress, [0, ZOOM_END], [3.25, 1])
+  const startScale = isDesktop ? START_SCALE.desktop : START_SCALE.phone
+  const gridScale = useTransform(progress, (v) => {
+    const t = Math.min(Math.max(v / ZOOM_END, 0), 1)
+    return startScale + (1 - startScale) * t
+  })
   const shade = useTransform(progress, [0, ZOOM_END, 0.8], [0.35, 0.35, 0])
   const playOpacity = useTransform(progress, [0.92, 1], [0, 1])
   const playScale = useTransform(progress, [0.92, 1], [0.7, 1])
@@ -116,19 +162,26 @@ export function Showreel() {
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-clip">
         <m.div
           style={{ scale: gridScale }}
-          className="grid size-full origin-center grid-cols-12 grid-rows-[1fr_1.4fr_1fr] gap-[0.5vw] p-[0.65rem] will-change-transform"
+          className="grid size-full origin-center grid-cols-1 grid-rows-[1fr_1.4fr_1fr] gap-1.5 p-[0.65rem] will-change-transform md:grid-cols-12 md:gap-[0.5vw]"
         >
-          {reel.tiles.map((src, i) => (
+          {reel.tiles.map((tile, i) => (
             <div
               key={i}
-              className="relative overflow-hidden bg-sand-deep"
-              style={{ gridArea: TILE_AREAS[i] }}
+              className={cn(
+                "relative overflow-hidden bg-sand-deep",
+                TILE_CLASSES[i]
+              )}
             >
-              {typeof src === "string" ? (
-                <ReelVideo src={src} play={near} />
+              {"video" in tile ? (
+                <ReelVideo
+                  src={tile.video}
+                  poster={tile.poster}
+                  play={near}
+                  shown={isDesktop || PHONE_TILES.has(i)}
+                />
               ) : (
                 <Image
-                  src={src}
+                  src={tile}
                   alt=""
                   fill
                   sizes={SIZES.reelCenter}
@@ -184,7 +237,7 @@ export function Showreel() {
           href={brand.instagram}
           target="_blank"
           rel="noreferrer"
-          aria-label="Follow Sara on Instagram"
+          aria-label="Follow me on Instagram"
           style={{ opacity: playOpacity, scale: playScale }}
           className="group absolute flex justify-center"
         >
@@ -193,7 +246,7 @@ export function Showreel() {
           </span>
           {/* Hangs below so the button itself stays dead centre */}
           <span className="absolute top-full mt-4 flex items-center gap-2 rounded-full bg-black/55 py-1.5 pr-1.5 pl-4 text-sm font-medium tracking-wide whitespace-nowrap text-paper">
-            Follow Sara on
+            Follow me on
             <InstagramLogo className="size-6" />
           </span>
         </m.a>

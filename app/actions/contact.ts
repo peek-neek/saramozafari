@@ -9,7 +9,7 @@ import {
   type ContactValues,
 } from "@/lib/contact"
 import { renderBrandedEmail } from "@/lib/email"
-import { brand, closedLabel, getProperty } from "@/lib/site-data"
+import { brand, closedLabel, getProperty, priceText } from "@/lib/site-data"
 
 export type ContactState = {
   status: "idle" | "success" | "error"
@@ -29,7 +29,7 @@ const formatPhone = (digits: string) => {
 }
 
 const GENERIC_ERROR =
-  "Something went wrong. Please try again, or call Sara directly."
+  "Something went wrong. Please try again, or call me directly."
 
 /**
  * Sends the homepage contact form to CONTACT_TO_EMAIL (falls back to
@@ -116,7 +116,7 @@ export async function sendContactMessage(
         ? [
             {
               label: "Listing",
-              value: `${listing.title}, ${listing.area} · ${listing.closed ? `${closedLabel(listing)} ${listing.price}` : listing.price}`,
+              value: `${listing.title}, ${listing.area} · ${listing.closed ? `${closedLabel(listing)} ${priceText(listing)}` : priceText(listing)}`,
             },
           ]
         : []),

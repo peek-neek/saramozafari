@@ -28,11 +28,11 @@ export function Faq() {
           <Reveal className="max-w-sm">
             <p className="text-2xl font-medium">Still have questions?</p>
             <p className="mt-2 text-neutral-600">
-              Every move is different. Send Sara a message and get a straight
+              Every move is different. Send me a message and get a straight
               answer, usually the same day.
             </p>
             <AnimatedButton href="#contact" className="mt-6">
-              Ask Sara
+              Ask Me
             </AnimatedButton>
           </Reveal>
           <SplitText

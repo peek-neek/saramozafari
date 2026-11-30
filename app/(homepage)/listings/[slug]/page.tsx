@@ -38,25 +38,25 @@ export default async function ListingPage(
         <Cta
           title={["Have a Home", "to Rent Out?"]}
           listingSlug={p.slug}
-          summary={`${p.title} leased in ${p.closed.daysOnMarket} days. Ask Sara about finding a reliable tenant for your property.`}
+          summary={`${p.title} leased in ${p.closed.daysOnMarket} days. Ask me about finding a reliable tenant for your property.`}
         />
       ) : p.closed?.side === "buyer" ? (
         <Cta
           title={["Looking for a Home", "Like This One?"]}
           listingSlug={p.slug}
-          summary={`Sara represented the buyers of ${p.title}. Tell her what you are looking for and she will get back to you personally.`}
+          summary={`I represented the buyers of ${p.title}. Tell me what you are looking for and I will get back to you personally.`}
         />
       ) : p.closed ? (
         <Cta
           title={["Thinking of Selling", "in the Neighbourhood?"]}
           listingSlug={p.slug}
-          summary={`${p.title} sold for ${p.closed.percentOfList}% of asking. Ask Sara what your home could sell for — she will get back to you personally.`}
+          summary={`${p.title} sold for ${p.closed.percentOfList}% of asking. Ask me what your home could sell for — I will get back to you personally.`}
         />
       ) : (
         <Cta
           title={["Ready to Talk", "About This Home?"]}
           listingSlug={p.slug}
-          summary={`Book a private showing of ${p.title} or ask Sara anything about it — price, neighbourhood, next steps. She will get back to you personally.`}
+          summary={`Book a private showing of ${p.title} or ask me anything about it — price, neighbourhood, next steps. I will get back to you personally.`}
         />
       )}
     </>

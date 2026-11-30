@@ -39,6 +39,8 @@ function StepCard({ step, index }: { step: Step; index: number }) {
               quality={QUALITY}
               placeholder="blur"
               className="object-cover"
+              // Keeps the people in view when a wide photo fills the tall frame
+              style={{ objectPosition: step.imagePosition }}
             />
           </div>
           <ul className="col-span-2 grid list-disc content-start gap-1.5 pl-5 text-base text-neutral-600 marker:text-neutral-500 md:col-span-1 md:gap-3 md:pl-12 md:text-lg">
@@ -58,7 +60,7 @@ export function Process() {
       <div className="section-gap container-site">
         <SectionHeader
           eyebrow="Process"
-          title={["How Sara Works"]}
+          title={["How I Work"]}
           summary="Five clear steps from first coffee to the day you get your keys - the same calm, organised approach whether you are buying, selling or both."
         />
         <div className="mt-14 flex flex-col gap-20 md:mt-20 md:gap-24">

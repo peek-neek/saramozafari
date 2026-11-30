@@ -1,11 +1,11 @@
 "use client"
 
 import { useRef } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { Bath, BedDouble, MapPin } from "lucide-react"
 
 import { ClosedTag } from "@/components/listing/ClosedTag"
+import { FittedImage } from "@/components/listing/FittedImage"
 import { AnimatedButtonLabel } from "@/components/motion/AnimatedButton"
 import { Reveal } from "@/components/motion/Reveal"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -13,6 +13,7 @@ import { QUALITY, SIZES } from "@/lib/image-sizes"
 import {
   closedLabel,
   closedNote,
+  isLease,
   listingAnchor,
   listingHref,
   listingStatus,
@@ -36,6 +37,7 @@ const LABELS: Record<ListingFilter, string> = {
 /**
  * Staggered placement inside each column on md+: portrait cards on the left,
  * the right column alternates a wide landscape card with an inset portrait one.
+ * Photos fill these frames without cropping (see FittedImage).
  */
 function placement(i: number) {
   if (i % 2 === 0) return { aspect: "aspect-[4/5]", inset: "" }
@@ -59,16 +61,14 @@ function PropertyCard({ p, index }: { p: Property; index: number }) {
         <article className="group">
           <Link
             href={listingHref(p)}
-            className={cn("relative block overflow-hidden bg-ink-soft", aspect)}
+            className="relative block overflow-hidden bg-ink-soft"
           >
-            <Image
+            <FittedImage
               src={p.image}
               alt={`${p.title} in ${p.area}`}
-              fill
               sizes={SIZES.property}
               quality={QUALITY}
-              placeholder="blur"
-              className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-110"
+              className={aspect}
             />
             {/* Frosted layer grows in from the centre on hover */}
             <span className="absolute inset-0 hidden scale-0 items-center justify-center bg-white/10 opacity-0 backdrop-blur-[5px] transition-[opacity,scale] duration-500 ease-out-expo group-hover:scale-100 group-hover:opacity-100 md:flex">
@@ -80,11 +80,20 @@ function PropertyCard({ p, index }: { p: Property; index: number }) {
               <MapPin className="size-3.5" />
               {p.area}
             </span>
-            {p.closed && (
+            {p.closed ? (
               <ClosedTag
                 label={closedLabel(p)}
                 className="absolute top-3 right-3"
               />
+            ) : (
+              p.offer === "lease" && (
+                <ClosedTag
+                  label="For Lease"
+                  tone="light"
+                  live
+                  className="absolute top-3 right-3"
+                />
+              )
             )}
           </Link>
           <div className="bg-ink pt-5 pb-4">
@@ -96,7 +105,8 @@ function PropertyCard({ p, index }: { p: Property; index: number }) {
                 <BedDouble className="size-4" /> {p.beds} Beds
               </span>
               <span className="flex items-center gap-1.5">
-                <Bath className="size-4" /> {p.baths} Baths
+                <Bath className="size-4" /> {p.baths}{" "}
+                {p.baths === 1 ? "Bath" : "Baths"}
               </span>
             </p>
             {p.closed ? (
@@ -104,7 +114,7 @@ function PropertyCard({ p, index }: { p: Property; index: number }) {
                 <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-[clamp(1.75rem,3vw,2.75rem)] leading-none font-medium tracking-tight text-paper">
                     {p.price}
-                    {p.closed.status === "leased" && (
+                    {isLease(p) && (
                       <span className="text-base font-normal tracking-normal text-neutral-400">
                         /month
                       </span>
@@ -124,6 +134,11 @@ function PropertyCard({ p, index }: { p: Property; index: number }) {
             ) : (
               <p className="mt-3 text-[clamp(1.75rem,3vw,2.75rem)] leading-none font-medium tracking-tight text-paper">
                 {p.price}
+                {isLease(p) && (
+                  <span className="text-base font-normal tracking-normal text-neutral-400">
+                    /month
+                  </span>
+                )}
               </p>
             )}
           </div>
@@ -215,8 +230,9 @@ export function ListingsGrid({ properties }: { properties: Property[] }) {
   return (
     <>
       <div ref={topRef} />
-      {/* Pinned while the cards scroll past, so it's always within reach */}
-      <div className="sticky top-3 z-20 mb-12 flex justify-center md:top-4 md:mb-20">
+      {/* Pinned while the cards scroll past, so it's always within reach;
+          drops below the header whenever the header slides in. */}
+      <div className="sticky top-3 z-20 mb-12 flex justify-center transition-[top] duration-500 ease-out-expo in-[[data-header=shown]]:top-[5.25rem] md:top-4 md:mb-20 md:in-[[data-header=shown]]:top-[5.75rem]">
         <FilterBar value={filter} counts={counts} onChange={choose} />
       </div>
       <p aria-live="polite" className="sr-only">

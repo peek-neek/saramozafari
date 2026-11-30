@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image"
 
 import heroSky from "@/assets/images/hero-sky.jpg"
+import heroSkySunset from "@/assets/images/hero-sky-sunset.jpg"
 import heroSkyline from "@/assets/images/hero-skyline.webp"
 import sara from "@/assets/images/sara.jpg"
 import about1 from "@/assets/images/about-1.jpg"
@@ -9,11 +10,16 @@ import about3 from "@/assets/images/about-3.jpg"
 import about4 from "@/assets/images/about-4.jpg"
 import about5 from "@/assets/images/about-5.jpg"
 import property1 from "@/assets/images/property-1.jpg"
-import property2 from "@/assets/images/property-2.jpg"
 import property3 from "@/assets/images/property-3.jpg"
 import property5 from "@/assets/images/property-5.jpg"
 import property7 from "@/assets/images/property-7.jpg"
 import property8 from "@/assets/images/property-8.jpg"
+import nancyExterior from "@/assets/images/nancy-19-exterior.jpg"
+import nancyLiving from "@/assets/images/nancy-19-living.jpg"
+import nancyBedroom from "@/assets/images/nancy-19-bedroom.jpg"
+import nancyLivingRoom from "@/assets/images/nancy-19-living-room.jpg"
+import nancyDining from "@/assets/images/nancy-19-dining.jpg"
+import nancyKitchen from "@/assets/images/nancy-19-kitchen.jpg"
 import flintridgeKitchen from "@/assets/images/flintridge-53-kitchen.jpg"
 import flintridgeLiving from "@/assets/images/flintridge-53-living.jpg"
 import stillwaterExterior from "@/assets/images/stillwater-54-exterior.jpg"
@@ -29,18 +35,27 @@ import bayviewEntrance from "@/assets/images/bayview-8501-entrance.jpg"
 import process1 from "@/assets/images/process-1.jpg"
 import process2 from "@/assets/images/process-2.jpg"
 import process3 from "@/assets/images/process-3.jpg"
-import process4 from "@/assets/images/process-4.jpg"
-import process5 from "@/assets/images/process-5.jpg"
 import service1 from "@/assets/images/service-1.jpg"
 import service2 from "@/assets/images/service-2.jpg"
 import service3 from "@/assets/images/service-3.jpg"
 import service4 from "@/assets/images/service-4.jpg"
 import service5 from "@/assets/images/service-5.jpg"
+// Services section photos (Unsplash License, free for commercial use):
+// buyers by Jakub Żerdzicki, sellers by todd kent, landlords by Scott Webb,
+// tenants by Vitaly Gariev.
+// "How I Work" photos — a woman agent with clients (Unsplash License): listen
+// by Vitaly Gariev, search by Land O'Lakes, Inc., negotiate by Amy Hirschi,
+// close by Gabrielle Henderson, settle in by Aleksandra Sapozhnikova.
+import processListen from "@/assets/images/process-listen.jpg"
+import processSearch from "@/assets/images/process-search.jpg"
+import processNegotiate from "@/assets/images/process-negotiate.jpg"
+import processClose from "@/assets/images/process-close.jpg"
+import processSettleIn from "@/assets/images/process-settle-in.jpg"
+import serviceBuyers from "@/assets/images/service-buyers.jpg"
+import serviceSellers from "@/assets/images/service-sellers.jpg"
+import serviceLandlords from "@/assets/images/service-landlords.jpg"
+import serviceTenants from "@/assets/images/service-tenants.jpg"
 import reel1 from "@/assets/images/reel-1.jpg"
-import reel4 from "@/assets/images/reel-4.jpg"
-import reel5 from "@/assets/images/reel-5.jpg"
-import reel6 from "@/assets/images/reel-6.jpg"
-import reel7 from "@/assets/images/reel-7.jpg"
 import story1 from "@/assets/images/story-1.jpg"
 import story2 from "@/assets/images/story-2.jpg"
 import story3 from "@/assets/images/story-3.jpg"
@@ -70,6 +85,13 @@ export const brand = {
   name: "Saramoz Homes",
   wordmark: "SARAMOZ HOMES",
   agent: "Sara Mozafari",
+  // The brokerage Sara is registered with at RECO, exactly as registered and
+  // with the word "Brokerage". RECO requires it, clearly and prominently, on
+  // all advertising, websites included (Bulletins 5.1 & 5.3). Update it here
+  // if she ever moves brokerage; it is shown site-wide from this one value.
+  brokerage: "Canadian Living Realty Inc., Brokerage",
+  /** The brokerage's Google Business Profile. */
+  brokerageUrl: "https://share.google/2t0si3THiQz3ftlB7",
   role: "Real Estate Agent",
   region: "Greater Toronto Area, Ontario",
   phone: "416-844-1380",
@@ -91,7 +113,8 @@ export const images = {
   heroSky,
   heroSkyline,
   sara,
-  footer: heroSky,
+  // Golden-hour city view: warm colour and skyline texture inside the letters.
+  footer: heroSkySunset,
 }
 
 export const navLinks = [
@@ -117,31 +140,10 @@ export const about = {
     "patience and precision",
   ],
   paragraphs: [
-    "Buying or selling a home is one of the biggest decisions you will make. Sara slows the process down where it matters, explains every option in plain language, and makes sure you never feel rushed into a choice.",
-    "From a first condo downtown to a family home in the suburbs, every client gets the same thing: honest advice, sharp negotiation, and someone who picks up the phone.",
+    "Buying or selling a home is one of the biggest decisions you will make. I slow the process down where it matters, explain every option in plain language, and make sure you never feel rushed into a choice.",
+    "From a first condo downtown to a family home in the suburbs, every client gets the same thing from me: honest advice, sharp negotiation, and someone who picks up the phone.",
   ],
   images: [about1, about2, about3, about4, about5],
-  // Placeholder figures — swap for Sara's real numbers.
-  stats: [
-    {
-      label: "Homes Guided",
-      value: 120,
-      suffix: "+",
-      body: "Condos, townhomes and detached houses across the Greater Toronto Area.",
-    },
-    {
-      label: "Client Satisfaction",
-      value: 98,
-      suffix: "%",
-      body: "Most new clients come from referrals by past buyers and sellers.",
-    },
-    {
-      label: "Neighbourhoods Covered",
-      value: 25,
-      suffix: "+",
-      body: "Local insight from Toronto core to York, Peel and Halton regions.",
-    },
-  ],
   areas: [
     "Toronto",
     "North York",
@@ -169,13 +171,17 @@ export type Property = {
   slug: string
   title: string
   area: string
-  /** Asking price, or the final sale price / monthly rent once `closed` is set. */
+  /** Asking price (monthly rent for leases), or the final price once `closed` is set. */
   price: string
+  /** "lease" for a home offered for rent; omit for a home for sale. */
+  offer?: "sale" | "lease"
   /** Set once the home has sold or leased: the card and page switch to a closed layout. */
   closed?: {
     status: "sold" | "leased"
     /** Leases only, e.g. "1-year lease". */
     term?: string
+    /** Sara's brokerage at the time of the deal, if it differs from today's. */
+    brokerage?: string
     listPrice: string
     percentOfList: number
     daysOnMarket: number
@@ -186,6 +192,8 @@ export type Property = {
   baths: number
   image: StaticImageData
   type: string
+  /** Full street address for the map link; defaults to "<title>, <area>, ON". */
+  address?: string
   /** Optional facts; the listing page shows the first two that are set. */
   sqft?: string
   lot?: string
@@ -200,8 +208,42 @@ export type Property = {
 
 export const properties: Property[] = [
   {
+    slug: "19-nancy-court",
+    title: "19 Nancy Court",
+    address: "19 Nancy Court, Vaughan, ON",
+    area: "Vaughan",
+    price: "$2,200",
+    offer: "lease",
+    beds: 2,
+    baths: 1,
+    image: nancyExterior,
+    type: "Walkout Basement",
+    summary:
+      "A two-bedroom walkout basement in Vaughan, for lease at $2,200 a month.",
+    overview: [
+      "This two-bedroom, one-bathroom walkout basement is in a stone-and-brick detached home on a court in Vaughan. The open living space has hardwood-style floors, pot lights and a tray ceiling, with a kitchen along one wall finished in granite counters and a mosaic backsplash, and French doors that walk out to the backyard.",
+      "The bedrooms have large windows that bring in plenty of light. Get in touch to book a viewing or ask me about the details.",
+    ],
+    features: [
+      "Walkout to the backyard through French doors",
+      "Two bedrooms, one bathroom",
+      "Open living space with pot lights",
+      "Kitchen with granite counters",
+      "Large windows",
+      "Court location in Vaughan",
+    ],
+    gallery: [
+      nancyBedroom,
+      nancyLivingRoom,
+      nancyLiving,
+      nancyDining,
+      nancyKitchen,
+    ],
+  },
+  {
     slug: "53-flintridge-road",
     title: "53 Flintridge Road",
+    address: "53 Flintridge Road, Toronto, ON M1P 1C4",
     area: "Scarborough",
     price: "$2,850",
     closed: {
@@ -211,6 +253,7 @@ export const properties: Property[] = [
       daysOnMarket: 10,
       side: "seller",
       term: "1-year lease",
+      brokerage: "Canadian Living Realty Inc., Brokerage",
     },
     beds: 3,
     baths: 1,
@@ -223,7 +266,7 @@ export const properties: Property[] = [
       "A renovated three-bedroom backsplit in Dorset Park, leased at asking in 10 days.",
     overview: [
       "The main floor of this backsplit was opened up and redone: hardwood floors, pot lights and crown moulding run through a living and dining space anchored by a dark panelled feature wall. The kitchen pairs sage-green lower cabinets with white uppers, gold hardware, quartz counters, a farmhouse sink and an island with pendant lights.",
-      "Sara listed the home for the landlord at $2,850 a month and found a tenant on a one-year lease within 10 days, at the full asking rent.",
+      "I listed the home for the landlord at $2,850 a month and found a tenant on a one-year lease within 10 days, at the full asking rent.",
     ],
     features: [
       "Leased at asking in 10 days",
@@ -238,6 +281,7 @@ export const properties: Property[] = [
   {
     slug: "54-stillwater-crescent",
     title: "54 Stillwater Crescent",
+    address: "54 Stillwater Crescent, Toronto, ON M2R 3S2",
     area: "North York",
     price: "$1,250,000",
     closed: {
@@ -246,6 +290,7 @@ export const properties: Property[] = [
       percentOfList: 100,
       daysOnMarket: 6,
       side: "buyer",
+      brokerage: "Top Canadian Realty Inc., Brokerage",
     },
     beds: 3,
     baths: 4,
@@ -254,13 +299,13 @@ export const properties: Property[] = [
     parking: "4 spaces",
     rooms: "6 + 2",
     summary:
-      "A two-storey brick semi in Westminster-Branson, where Sara represented the buyers.",
+      "A two-storey brick semi in Westminster-Branson, where I represented the buyers.",
     overview: [
       "A two-storey brick semi-detached home on a quiet crescent in Westminster-Branson, with a built-in double garage and room for four cars in total. The main floor has a formal living room with a fireplace between two tall windows, and a separate dining room that opens through French doors toward the kitchen.",
-      "Upstairs are three bedrooms, and the home has four bathrooms in all, including one with a double vanity and granite counter. Sara represented the buyers and helped them secure the home six days after it was listed.",
+      "Upstairs are three bedrooms, and the home has four bathrooms in all, including one with a double vanity and granite counter. I represented the buyers and helped them secure the home six days after it was listed.",
     ],
     features: [
-      "Sara represented the buyers",
+      "I represented the buyers",
       "Two-storey brick semi-detached",
       "Built-in double garage, four parking spaces",
       "Living room with fireplace",
@@ -277,6 +322,7 @@ export const properties: Property[] = [
   {
     slug: "8501-bayview-avenue",
     title: "8501 Bayview Avenue",
+    address: "8501 Bayview Avenue, Richmond Hill, ON L4B 3J7",
     area: "Richmond Hill",
     price: "$725,000",
     closed: {
@@ -285,6 +331,7 @@ export const properties: Property[] = [
       percentOfList: 104,
       daysOnMarket: 27,
       side: "seller",
+      brokerage: "Top Canadian Realty Inc., Brokerage",
     },
     beds: "2 + 1",
     baths: 2,
@@ -296,7 +343,7 @@ export const properties: Property[] = [
       "A fully renovated two-bedroom-plus-den suite in Doncrest, sold above asking.",
     overview: [
       "This suite was renovated from end to end before it came to market: wide-plank flooring throughout, pot lights in the living room, and a long, bright layout that runs from the dining area to a sun-filled den by the windows.",
-      "The kitchen has grey shaker cabinetry, quartz counters, under-cabinet lighting and stainless appliances, and the bathroom was redone with a glass-enclosed shower, hexagon tile and matte-black fixtures. Sara priced it at $699,800 and it sold for $725,000, 104% of the asking price.",
+      "The kitchen has grey shaker cabinetry, quartz counters, under-cabinet lighting and stainless appliances, and the bathroom was redone with a glass-enclosed shower, hexagon tile and matte-black fixtures. I priced it at $699,800 and it sold for $725,000, 104% of the asking price.",
     ],
     features: [
       "Sold for 104% of the asking price",
@@ -308,72 +355,6 @@ export const properties: Property[] = [
     ],
     gallery: [bayviewKitchen, bayviewDining, bayviewEntrance, bayviewBathroom],
   },
-  {
-    slug: "lawrence-park-residence",
-    title: "The Lawrence Park Residence",
-    area: "Toronto",
-    price: "$2,890,000",
-    beds: 5,
-    baths: 4,
-    image: property1,
-    type: "Detached",
-    sqft: "4,350 sq ft",
-    lot: "50 × 135 ft",
-    summary:
-      "A stone-and-brick family home on one of Lawrence Park's quiet, tree-lined crescents.",
-    overview: [
-      "Built with a classic stone facade and a double garage, this home pairs generous principal rooms with a layout that actually works for a busy family: a main-floor office, a mudroom off the garage and a kitchen that opens straight onto the family room.",
-      "Upstairs, five bedrooms include a primary suite with a walk-in closet and a five-piece ensuite. The finished lower level adds a recreation room, a gym corner and a sixth sleeping space for guests.",
-    ],
-    features: [
-      "Double attached garage with mudroom entry",
-      "Chef's kitchen with oversized island",
-      "Main-floor home office",
-      "Primary suite with five-piece ensuite",
-      "Finished lower level with walk-out",
-      "Mature private backyard",
-    ],
-    nearby: [
-      { place: "Lawrence subway station", time: "6 min" },
-      { place: "Yonge & Lawrence shops", time: "5 min" },
-      { place: "Sunnybrook Park", time: "8 min" },
-      { place: "Highway 401", time: "10 min" },
-    ],
-    gallery: [reel4, reel5, reel6, reel7],
-  },
-  {
-    slug: "bayview-ridge-estate",
-    title: "Bayview Ridge Estate",
-    area: "Richmond Hill",
-    price: "$2,150,000",
-    beds: 4,
-    baths: 4,
-    image: property2,
-    type: "Detached",
-    sqft: "3,600 sq ft",
-    lot: "60 × 150 ft",
-    summary:
-      "A bright farmhouse-style home with a full-width porch on a wide Richmond Hill lot.",
-    overview: [
-      "Board-and-batten siding, a deep front porch and big windows give this home its relaxed, countryside feel, while the inside is fully updated: wide-plank floors, a white kitchen with a walk-in pantry and an open family room with a gas fireplace.",
-      "Four large bedrooms sit upstairs, each with direct bathroom access. The 150-foot lot leaves room for a pool, a garden or simply a lot of lawn.",
-    ],
-    features: [
-      "Full-width covered front porch",
-      "Kitchen with walk-in pantry",
-      "Gas fireplace in the family room",
-      "Every bedroom with bathroom access",
-      "Main-floor laundry",
-      "Deep 150 ft lot",
-    ],
-    nearby: [
-      { place: "Bayview Secondary School", time: "5 min" },
-      { place: "Hillcrest Mall", time: "8 min" },
-      { place: "Richmond Hill GO", time: "10 min" },
-      { place: "Highway 404", time: "9 min" },
-    ],
-    gallery: [blog4, reel5, service3, reel7],
-  },
 ]
 
 export type ListingStatus = "active" | "sold" | "leased"
@@ -381,6 +362,14 @@ export type ListingStatus = "active" | "sold" | "leased"
 /** Where a listing stands: still for sale/rent, or how it closed. */
 export const listingStatus = (p: Property): ListingStatus =>
   p.closed?.status ?? "active"
+
+/** A rental: offered for lease, or closed as leased. */
+export const isLease = (p: Property) =>
+  p.offer === "lease" || p.closed?.status === "leased"
+
+/** Price as written in plain text, e.g. "$2,200/month" for a lease. */
+export const priceText = (p: Property) =>
+  isLease(p) ? `${p.price}/month` : p.price
 
 /** "Sold" or "Leased": how a closed listing ended. */
 export const closedLabel = (p: Property) =>
@@ -400,6 +389,27 @@ export const closedNote = (p: Property) => {
     .join(" · ")
 }
 
+/**
+ * Opens the visitor's Messages app to Sara's number with `body` filled in.
+ * "?&body=" is read correctly by both iOS and Android.
+ */
+export const textHref = (body: string) =>
+  `sms:${brand.phoneHref.replace("tel:", "")}?&body=${encodeURIComponent(body)}`
+
+/** Starter text about one listing, so Sara knows which home it's about. */
+export const listingTextMessage = (p: Property) => {
+  const where = `${p.title} in ${p.area}`
+  if (p.closed)
+    return `Hi Sara, I saw ${where} on your website. I'm interested in a home like it. Could we talk?`
+  return `Hi Sara, I'm interested in ${where}. Could you tell me more or set up a viewing?`
+}
+
+/** Google Maps search link for a listing's address. */
+export const mapsHref = (p: Property) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    p.address ?? `${p.title}, ${p.area}, ON`
+  )}`
+
 export const getProperty = (slug: string) =>
   properties.find((p) => p.slug === slug)
 
@@ -416,7 +426,8 @@ export const processSteps = [
     title: "Listen",
     summary:
       "We start with a conversation, not a sales pitch. Your goals, budget, timing and the kind of life you want the next home to support.",
-    image: process1,
+    image: processListen,
+    imagePosition: "68% center",
     points: [
       "Free one-on-one consultation",
       "Budget and mortgage pre-approval check",
@@ -429,7 +440,8 @@ export const processSteps = [
     title: "Search",
     summary:
       "A short, focused list of homes that actually fit and for sellers, a launch plan built around what buyers in your area respond to.",
-    image: process2,
+    image: processSearch,
+    imagePosition: "72% center",
     points: [
       "Hand-picked MLS® and exclusive listings",
       "Neighbourhood and comparable sales reports",
@@ -442,7 +454,8 @@ export const processSteps = [
     title: "Negotiate",
     summary:
       "Clear numbers and a calm strategy, whether you are competing in a bidding war or weighing multiple offers on your own home.",
-    image: process3,
+    image: processNegotiate,
+    imagePosition: "62% center",
     points: [
       "Offer strategy and pricing guidance",
       "Conditions explained clearly",
@@ -455,20 +468,22 @@ export const processSteps = [
     title: "Close",
     summary:
       "Paperwork, lawyers, lenders and deadlines handled in the background, with a plain-language update at every step.",
-    image: process4,
+    image: processClose,
+    imagePosition: "45% center",
     points: [
       "Lawyer and lender coordination",
       "Document and deadline tracking",
       "Final walkthrough",
       "Closing-day support",
-      "No surprise costs",
+      "Costs explained up front",
     ],
   },
   {
     title: "Settle In",
     summary:
-      "The keys are just the start. Sara stays on call for trusted trades, market check-ins and whatever comes next.",
-    image: process5,
+      "The keys are just the start. I stay on call for trusted trades, market check-ins and whatever comes next.",
+    image: processSettleIn,
+    imagePosition: "center 30%",
     points: [
       "Moving-day checklist",
       "Trusted contractor referrals",
@@ -488,25 +503,25 @@ export const services = [
     name: "Service for Buyers",
     cta: "Start Buying",
     body: "From a first consultation to closing day: a realistic budget with every hidden cost uncovered, neighbourhood research, focused showings and firm negotiation for the best price and terms.",
-    image: service1,
+    image: serviceBuyers,
   },
   {
     name: "Service for Sellers",
     cta: "Plan Your Sale",
     body: "A price grounded in comparable sales, professional photos, video and virtual tours, and marketing that reaches agents and buyers across every channel - backed by open houses and steady negotiation.",
-    image: service2,
+    image: serviceSellers,
   },
   {
     name: "Service for Landlords",
     cta: "List Your Rental",
     body: "Get your property rent-ready, show it at its best with quality photos and wide advertising, then place a reliable tenant after careful checks on documents, income and rental history.",
-    image: service3,
+    image: serviceLandlords,
   },
   {
     name: "Service for Tenants",
     cta: "Find a Rental",
-    body: "One conversation to understand what you need, then Sara does the searching and viewing alongside you and negotiates on your behalf for the best rent and lease terms.",
-    image: service4,
+    body: "One conversation to understand what you need, then I do the searching and viewing alongside you and negotiate on your behalf for the best rent and lease terms.",
+    image: serviceTenants,
   },
 ]
 
@@ -514,23 +529,36 @@ export const services = [
 /* Showreel                                                                     */
 /* -------------------------------------------------------------------------- */
 
+/** A reel tile: a photo, or a muted looping clip with a still poster frame. */
+export type ReelTile = StaticImageData | { video: string; poster: string }
+
+/**
+ * Clips live in public/assets/reels: H.264 (plays in every browser, unlike the
+ * HEVC originals), 720×1280 at ~2 Mbps, video only, fast-start. Each has a
+ * poster frame so a tile is never blank while its clip loads.
+ */
+const reelClip = (id: string) => ({
+  video: `/assets/reels/${id}.mp4`,
+  poster: `/assets/reels/${id}.jpg`,
+})
+
 export const reel = {
   title: "Life in the GTA",
   subtitle: "with Sara Mozafari",
-  // Left column, middle top / centre / bottom, right column. Strings are clips
-  // in public/assets. The centre tile (index 2) fills the screen at the start
-  // of the effect.
+  // Left column, middle top / centre / bottom, right column. The centre tile
+  // (index 2) fills the screen at the start of the effect. Phones show only
+  // the middle column (indexes 1–3).
   tiles: [
-    "/assets/908ea0746d014ff4900e6fd562d4044d.mp4",
-    "/assets/c9206df8625a41a58c85bd7967c9aafa.mp4",
+    reelClip("908ea0746d014ff4900e6fd562d4044d"),
+    reelClip("c9206df8625a41a58c85bd7967c9aafa"),
     reel1,
-    "/assets/e459149bd73e403e89c1b1cbaf0da40d.mp4",
-    "/assets/5fd690592cc24a6aa32bb51c9016879d.mp4",
-  ] as (StaticImageData | string)[],
+    reelClip("e459149bd73e403e89c1b1cbaf0da40d"),
+    reelClip("5fd690592cc24a6aa32bb51c9016879d"),
+  ] as ReelTile[],
 }
 
 /* -------------------------------------------------------------------------- */
-/* Meet Sara — she works solo; copy is placeholder until Sara supplies her own */
+/* Meet Sara — written in her own voice (first person)                         */
 /* -------------------------------------------------------------------------- */
 
 export const meetSara = {
@@ -539,15 +567,15 @@ export const meetSara = {
   image: sara,
   quote:
     "I would rather take an extra week and get it right than rush you into the wrong home.",
-  lead: "Sara works with every client herself, from the first call to the day you get the keys.",
+  lead: "I work with every client myself, from the first call to the day you get the keys.",
   paragraphs: [
-    "There is no hand-off to a junior agent or an assistant you have never met. When you call, Sara picks up. When an offer lands at 10pm, she is the one walking you through it.",
-    "She keeps her client list small on purpose, so she can prepare properly for every showing, study every comparable sale, and negotiate as if it were her own home on the line.",
+    "There is no hand-off to a junior agent or an assistant you have never met. When you call, I pick up. When an offer lands at 10pm, I am the one walking you through it.",
+    "I keep my client list small on purpose, so I can prepare properly for every showing, study every comparable sale, and negotiate as if it were my own home on the line.",
   ],
   highlights: [
     {
       title: "One point of contact",
-      body: "Your file stays with Sara, start to finish.",
+      body: "Your file stays with me, start to finish.",
     },
     {
       title: "Across the GTA",
@@ -561,7 +589,9 @@ export const meetSara = {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Testimonials — placeholders                                                  */
+/* Testimonials — PLACEHOLDERS, not shown on the site. Under RECO rules every  */
+/* testimonial must be real, with the client's written consent to use their    */
+/* name/photo. Replace these with real ones before adding the section back.     */
 /* -------------------------------------------------------------------------- */
 
 export const testimonials = [
@@ -638,11 +668,11 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How do I know what I can afford in the GTA right now?",
-    a: "Start with a mortgage pre-approval, then add closing costs such as land transfer tax, legal fees and moving. Sara can introduce you to trusted mortgage professionals and walk through a full budget before you start viewing homes.",
+    a: "Start with a mortgage pre-approval, then add closing costs such as land transfer tax, legal fees and moving. I can introduce you to trusted mortgage professionals and walk through a full budget with you before you start viewing homes.",
   },
   {
     q: "Do you work with first-time buyers?",
-    a: "Absolutely - they are some of Sara's favourite clients. You will get a step-by-step plan, help understanding first-time buyer programs, and plenty of time for questions.",
+    a: "Absolutely - they are some of my favourite clients. You will get a step-by-step plan, help understanding first-time buyer programs, and plenty of time for questions.",
   },
   {
     q: "What does it cost to sell my home with you?",
@@ -650,11 +680,11 @@ export const faqs = [
   },
   {
     q: "Can you help with pre-construction purchases?",
-    a: "Yes. Sara reviews builder track records, deposit schedules and agreement terms with you so you know what you are signing before you commit.",
+    a: "Yes. I review builder track records, deposit schedules and agreement terms with you so you know what you are signing before you commit.",
   },
   {
     q: "Which areas do you cover?",
-    a: "The whole Greater Toronto Area - Toronto, York, Peel, Halton and Durham regions. If you are moving from further away, Sara can run virtual tours and video consultations.",
+    a: "The whole Greater Toronto Area - Toronto, York, Peel, Halton and Durham regions. If you are moving from further away, I can run virtual tours and video consultations.",
   },
 ]
 
@@ -735,7 +765,7 @@ export const insights: Insight[] = [
         heading: "Closing day is a handover, not a finish line",
         paragraphs: [
           "Your lawyer handles the funds and the title transfer. You handle insurance, utilities and the change of address. Then the keys are yours.",
-          "Sara stays in touch long after that, for trusted trades, a quick market check-in, or the next move when it comes.",
+          "I stay in touch long after that, for trusted trades, a quick market check-in, or the next move when it comes.",
         ],
       },
     ],
@@ -753,7 +783,7 @@ export const insights: Insight[] = [
         heading: 'What "on the rise" really means',
         paragraphs: [
           "A neighbourhood on the rise is not one where prices have already jumped. It is one where something lasting is changing, like a new transit line, a growing employer or fresh public investment, while homes are still priced below the areas around them.",
-          "None of the places below is a sure thing, and none of this is investment advice. They are simply areas Sara is watching closely, for buyers who want room to grow into their neighbourhood.",
+          "None of the places below is a sure thing, and none of this is investment advice. They are simply areas I am watching closely, for buyers who want room to grow into their neighbourhood.",
         ],
       },
       {
@@ -795,7 +825,7 @@ export const insights: Insight[] = [
         heading: "How to use a list like this",
         paragraphs: [
           "Visit at different times of day, walk to the nearest transit stop, and look at what is planned for the empty lots, not just what is there today. The best neighbourhood for you is the one that fits your next ten years.",
-          "If one of these areas is on your shortlist, Sara can pull recent sales and walk the streets with you before you decide.",
+          "If one of these areas is on your shortlist, I can pull recent sales and walk the streets with you before you decide.",
         ],
       },
     ],
@@ -849,7 +879,7 @@ export const insights: Insight[] = [
         heading: "Know when to adjust",
         paragraphs: [
           "If showings are steady but offers are not coming, listen to the feedback. A timely, modest adjustment almost always beats a large one made weeks later.",
-          "Sara reviews every listing's activity with her sellers each week, so decisions are made on evidence, not on nerves.",
+          "I review every listing's activity with my sellers each week, so decisions are made on evidence, not on nerves.",
         ],
         image: {
           src: process1,
@@ -910,7 +940,7 @@ export const insights: Insight[] = [
       {
         heading: "Small spend, real return",
         paragraphs: [
-          "Most condo staging comes down to a weekend of editing, a few new cushions and bulbs, and perhaps a rented piece or two. Sara can walk through your unit and give you a short, prioritised list, so you spend only where it shows.",
+          "Most condo staging comes down to a weekend of editing, a few new cushions and bulbs, and perhaps a rented piece or two. I can walk through your unit and give you a short, prioritised list, so you spend only where it shows.",
         ],
       },
     ],

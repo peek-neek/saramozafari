@@ -10,7 +10,7 @@ export function Insights() {
         <SectionHeader
           eyebrow="Journal"
           title={["Market Notes", "& Home Advice"]}
-          summary="Straight-talking guides on buying, selling and living in the GTA — the questions clients ask Sara most, answered in depth."
+          summary="Straight-talking guides on buying, selling and living in the GTA — the questions clients ask me most, answered in depth."
         />
 
         <InsightsCarousel posts={insights} />

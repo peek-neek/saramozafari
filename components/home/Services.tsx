@@ -24,7 +24,7 @@ export function Services() {
       <div className="section-gap container-site">
         <SectionHeader
           eyebrow="Services"
-          title={["What Sara", "Can Do for You"]}
+          title={["What I", "Can Do for You"]}
           summary="Whatever your next move looks like, you get one point of contact who knows the GTA market inside out."
         />
 
@@ -78,7 +78,7 @@ export function Services() {
                             />
                           </m.div>
                         </div>
-                        <div className="flex flex-col justify-between gap-6  p-6 md:p-8">
+                        <div className="flex flex-col justify-between gap-6 p-6 md:p-8">
                           <p className="text-[clamp(1.25rem,2vw,1.75rem)] leading-snug font-medium tracking-tight">
                             {s.body}
                           </p>

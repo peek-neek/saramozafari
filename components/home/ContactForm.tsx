@@ -55,7 +55,7 @@ export function ContactForm({ listingSlug }: ContactFormProps) {
     return (
       <div role="status" data-no-trail className="flex flex-col items-center gap-4 text-paper">
         <p className="flex items-center gap-2 text-lg">
-          <Check className="size-5" /> Thanks &mdash; Sara will be in touch soon.
+          <Check className="size-5" /> Thanks &mdash; I&rsquo;ll be in touch soon.
         </p>
         <button
           type="button"
@@ -198,7 +198,7 @@ export function ContactForm({ listingSlug }: ContactFormProps) {
         <Textarea
           {...fieldProps("message")}
           rows={5}
-          placeholder="Tell Sara a little about what you're looking for."
+          placeholder="Tell me a little about what you're looking for."
           onChange={(e) => {
             setMessageLength(e.currentTarget.value.length)
             recheckIfShowingError("message", e.currentTarget.value)

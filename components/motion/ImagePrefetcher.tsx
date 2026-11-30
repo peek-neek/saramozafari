@@ -34,7 +34,7 @@ const queue: Entry[] = [
   ...properties.map((p) => entry(p.image, SIZES.property)),
   ...processSteps.map((s) => entry(s.image, SIZES.process)),
   ...services.map((s) => entry(s.image, SIZES.service)),
-  ...reel.tiles.flatMap((t) => (typeof t === "string" ? [] : [entry(t, SIZES.reelCenter)])),
+  ...reel.tiles.flatMap((t) => ("video" in t ? [] : [entry(t, SIZES.reelCenter)])),
   entry(meetSara.image, SIZES.meetSara),
   ...testimonials.map((t) => entry(t.avatar, SIZES.avatar)),
   ...insights.map((b) => entry(b.image, SIZES.blog)),

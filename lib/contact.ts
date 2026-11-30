@@ -57,7 +57,7 @@ export function validateContactField(field: ContactField, raw: string): string |
       return
     case "message":
       if (!value) return "Please write a short message."
-      if (value.length < MESSAGE_MIN) return "Please write a little more so Sara can help."
+      if (value.length < MESSAGE_MIN) return "Please write a little more so I can help."
       if (value.length > CONTACT_LIMITS.message)
         return `Please keep your message under ${CONTACT_LIMITS.message.toLocaleString("en-CA")} characters.`
       return

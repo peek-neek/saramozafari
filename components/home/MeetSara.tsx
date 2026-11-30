@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 
+import { BrokerageLink } from "@/components/globals/BrokerageLink"
 import { InstagramLogo } from "@/components/globals/InstagramLogo"
 import { AnimatedButton } from "@/components/motion/AnimatedButton"
 import { Reveal, Stagger } from "@/components/motion/Reveal"
@@ -51,6 +52,7 @@ function Portrait() {
           <div className="bg-black/50 px-4 py-3">
             <p className="font-medium">{s.name}</p>
             <p className="text-sm text-neutral-300">{s.role}</p>
+            <p className="text-xs text-neutral-300">{brand.brokerage}</p>
           </div>
         </div>
 
@@ -65,6 +67,7 @@ function Portrait() {
               <div>
                 <h3 className="text-2xl font-medium">{s.name}</h3>
                 <p className="text-neutral-300">{s.role}</p>
+                <p className="text-sm text-neutral-300">{brand.brokerage}</p>
               </div>
               <div className="flex gap-2">
                 {contacts.map((c) => (
@@ -100,6 +103,12 @@ export function MeetSara() {
             eyebrow="Your Agent"
             title={["Meet Sara", "Mozafari"]}
           />
+
+          <Reveal delay={0.1}>
+            <p className="mt-6 text-neutral-500">
+              [ {s.role} &middot; <BrokerageLink className="hover:text-ink" /> ]
+            </p>
+          </Reveal>
 
           <Reveal delay={0.2}>
             <p className="mt-8 text-xl leading-snug font-medium text-ink md:text-2xl">

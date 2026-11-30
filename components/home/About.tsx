@@ -6,7 +6,6 @@ import { useInView } from "motion/react"
 import * as m from "motion/react-m"
 
 import { AnimatedButton } from "@/components/motion/AnimatedButton"
-import { Counter } from "@/components/motion/Counter"
 import { Reveal, Stagger } from "@/components/motion/Reveal"
 import { SplitText } from "@/components/motion/SplitText"
 import { QUALITY, SIZES } from "@/lib/image-sizes"
@@ -45,7 +44,7 @@ function CrossfadeGallery() {
         >
           <Image
             src={src}
-            alt={i === 0 ? "A GTA home Sara helped sell" : ""}
+            alt={i === 0 ? "A home in the Greater Toronto Area" : ""}
             fill
             sizes={SIZES.about}
             quality={QUALITY}
@@ -98,26 +97,8 @@ export function About() {
             </Stagger>
 
             <Reveal className="lg:col-start-1 lg:row-start-2 lg:self-end">
-              <AnimatedButton href="#process">How Sara Works</AnimatedButton>
+              <AnimatedButton href="#process">How I Work</AnimatedButton>
             </Reveal>
-          </div>
-
-          <div className="relative mt-20 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-3 md:gap-6 lg:gap-0">
-            {about.stats.map((s, i) => (
-              <Reveal
-                key={s.label}
-                delay={i * 0.15}
-                className="flex flex-col gap-3 lg:pr-8 lg:not-first:pl-1"
-              >
-                <p className="text-neutral-500">{s.label}</p>
-                <Counter
-                  value={s.value}
-                  suffix={s.suffix}
-                  className="text-[clamp(3.5rem,7vw,6rem)] leading-none font-medium tracking-tight text-ink"
-                />
-                <p className="max-w-xs text-neutral-600">{s.body}</p>
-              </Reveal>
-            ))}
           </div>
         </div>
       </div>

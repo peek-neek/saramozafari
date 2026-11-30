@@ -113,10 +113,10 @@ export function BlogPost({ post }: { post: Insight }) {
               <div className="flex flex-col items-start gap-6 border-t border-neutral-300 pt-10 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xl leading-snug font-medium">
                   Questions about your own move?
-                  <span className="block text-neutral-500">Sara is happy to talk it through.</span>
+                  <span className="block text-neutral-500">I&rsquo;m happy to talk it through.</span>
                 </p>
                 <AnimatedButton href="#contact" className="shrink-0">
-                  Talk to Sara
+                  Let&rsquo;s Talk
                 </AnimatedButton>
               </div>
             </Reveal>

@@ -6,6 +6,7 @@ import Link from "next/link"
 import { AnimatePresence } from "motion/react"
 import * as m from "motion/react-m"
 
+import { BrokerageLink } from "@/components/globals/BrokerageLink"
 import { InstagramLogo } from "@/components/globals/InstagramLogo"
 import { AnimatedButton } from "@/components/motion/AnimatedButton"
 import { brand, images, navLinks, services } from "@/lib/site-data"
@@ -17,6 +18,13 @@ const EASE = [0.16, 1, 0.3, 1] as const
 const CLOSED_WIDTH = 1040
 /** The nav's inner padding (px) — matches p-2. */
 const NAV_PADDING = 8
+/** Within this many px of the top the header always shows. */
+const SHOW_NEAR_TOP = 120
+/** Ignore scroll jitter smaller than this (px) when deciding direction. */
+const SCROLL_SLOP = 6
+/** Header hide/show: a gentle ease-in-out both ways, so it glides off and back
+ *  instead of snapping (same curve as the photo viewer's slide). */
+const HEADER_SLIDE = { duration: 0.6, ease: [0.4, 0, 0.2, 1] } as const
 
 export function Logo({ className }: { className?: string }) {
   return (
@@ -115,6 +123,46 @@ const Header = () => {
     )
   }
 
+  // Hide on scroll down, slide back in on scroll up (always shown near the
+  // top and while the menu is open).
+  const [hidden, setHidden] = useState(false)
+  const [floating, setFloating] = useState(false)
+  const shown = open || !hidden
+
+  useEffect(() => {
+    let lastY = window.scrollY
+    let frame = 0
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY
+        const dy = y - lastY
+        setFloating(y > SHOW_NEAR_TOP)
+        if (y <= SHOW_NEAR_TOP) {
+          setHidden(false)
+          lastY = y
+        } else if (Math.abs(dy) > SCROLL_SLOP) {
+          setHidden(dy > 0)
+          lastY = y
+        }
+      })
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+    }
+  }, [])
+
+  // Lets other pinned bars (the listings filter) drop below the header while
+  // it's floating over the page.
+  useEffect(() => {
+    const root = document.documentElement
+    if (floating && shown) root.setAttribute("data-header", "shown")
+    else root.removeAttribute("data-header")
+    return () => root.removeAttribute("data-header")
+  }, [floating, shown])
+
   const toggle = () => {
     // Measure at click time so the bar grows exactly to its final width.
     setOpenWidth(measureOpenWidth())
@@ -142,9 +190,14 @@ const Header = () => {
   }, [open])
 
   return (
-    <header
+    <m.header
       ref={headerRef}
-      className="absolute inset-x-0 top-0 z-50 px-3 pt-3 md:px-4 md:pt-4"
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-4 md:pt-4"
+      initial={false}
+      animate={{ y: shown ? 0 : "-110%" }}
+      transition={HEADER_SLIDE}
+      // Tabbing into a hidden header brings it back.
+      onFocusCapture={() => setHidden(false)}
     >
       <m.nav
         aria-label="Main"
@@ -263,7 +316,7 @@ const Header = () => {
 
                 <div className="grid gap-2 md:grid-rows-[auto_1fr]">
                   <Card index={2}>
-                    <CardTitle>Follow Sara</CardTitle>
+                    <CardTitle>Follow Me</CardTitle>
                     <ul className="space-y-3">
                       <li>
                         <a
@@ -282,6 +335,9 @@ const Header = () => {
                       </li>
                       <li className={cn(linkClass, "hover:text-neutral-500")}>
                         {brand.region}
+                      </li>
+                      <li>
+                        <BrokerageLink className={linkClass} />
                       </li>
                     </ul>
                   </Card>
@@ -311,22 +367,57 @@ const Header = () => {
                         fill
                         sizes={SIZES.menu}
                         quality={LOW_QUALITY}
+                        placeholder="blur"
                         className="object-cover object-top"
                       />
                     </m.div>
-                    <div className="absolute inset-0 flex flex-col justify-end gap-5 bg-linear-to-t from-black/80 via-black/25 to-transparent p-6 md:p-10">
-                      <p className="text-2xl leading-tight font-medium text-paper md:text-3xl">
+                    {/* Darkening gradient on its own layer: it eases in after
+                        the photo appears, just ahead of the text. */}
+                    <m.div
+                      aria-hidden
+                      className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent"
+                      initial={{ opacity: 0 }}
+                      animate={{
+                        opacity: 1,
+                        transition: { delay: 0.85, duration: 0.9, ease: EASE },
+                      }}
+                      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                    />
+                    {/* Headline then button rise in once the photo has settled,
+                        instead of appearing all at once over it. */}
+                    <div className="absolute inset-0 flex flex-col justify-end gap-5 p-6 md:p-10">
+                      <m.p
+                        className="text-2xl leading-tight font-medium text-paper md:text-3xl"
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          transition: { delay: 1, duration: 0.8, ease: EASE },
+                        }}
+                        exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                      >
                         Patient guidance.
                         <br />
                         Precise results.
-                      </p>
-                      <AnimatedButton
-                        href="#contact"
-                        onClick={close}
+                      </m.p>
+                      <m.div
                         className="self-start"
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          transition: {
+                            delay: 1.15,
+                            duration: 0.8,
+                            ease: EASE,
+                          },
+                        }}
+                        exit={{ opacity: 0, transition: { duration: 0.2 } }}
                       >
-                        Book a Call
-                      </AnimatedButton>
+                        <AnimatedButton href="#contact" onClick={close}>
+                          Book a Call
+                        </AnimatedButton>
+                      </m.div>
                     </div>
                   </m.div>
                 </div>
@@ -335,7 +426,7 @@ const Header = () => {
           )}
         </AnimatePresence>
       </m.nav>
-    </header>
+    </m.header>
   )
 }
 

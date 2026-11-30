@@ -6,6 +6,7 @@ import { ArrowUp } from "lucide-react"
 import { brand, images, navLinks } from "@/lib/site-data"
 import { LOW_QUALITY, SIZES } from "@/lib/image-sizes"
 
+import { BrokerageLink } from "./BrokerageLink"
 import { InstagramLogo } from "./InstagramLogo"
 import { NewsletterForm } from "./NewsletterForm"
 
@@ -43,7 +44,16 @@ const Footer = () => {
           <NewsletterForm />
         </div>
 
-        <div className="grid grid-cols-2 gap-10 py-14 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 py-14 md:grid-cols-5">
+          {/* RECO: the brokerage, as registered, clearly and prominently */}
+          <Column title="Brokerage">
+            <li>
+              <BrokerageLink className="hover:text-neutral-400" />
+            </li>
+            <li className="text-neutral-400">
+              {brand.agent}, {brand.role}
+            </li>
+          </Column>
           <Column title="Contact">
             <li>
               <a href={brand.phoneHref} className={linkClass}>
@@ -89,16 +99,22 @@ const Footer = () => {
 
         {/* Giant wordmark with the skyline photo showing through the letters:
             white text on an ink layer, multiplied over the photo. */}
-        <div aria-hidden className="relative overflow-hidden select-none">
+        {/* A size container: the wordmark is sized to this box's width (cqw),
+            not the screen, so it always fits — it used to overflow and clip
+            the final S, worst on wide screens. */}
+        <div
+          aria-hidden
+          className="@container relative overflow-hidden select-none"
+        >
           <Image
             src={images.footer}
             alt=""
             fill
             sizes={SIZES.footer}
             quality={LOW_QUALITY}
-            className="object-cover object-[50%_60%]"
+            className="object-cover object-[50%_42%]"
           />
-          <p className="relative bg-ink text-center text-[clamp(3rem,11.5vw,11rem)] leading-[0.85] font-bold tracking-[-0.05em] whitespace-nowrap text-paper mix-blend-multiply">
+          <p className="relative bg-ink text-center text-[11.8cqw] leading-[0.85] font-bold tracking-[-0.05em] whitespace-nowrap text-paper mix-blend-multiply">
             {brand.wordmark}
           </p>
         </div>
@@ -106,7 +122,7 @@ const Footer = () => {
         <div className="mt-10 flex flex-col-reverse gap-4 border-t border-white/10 pt-6 text-sm text-neutral-500 md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {brand.name}. {brand.agent},{" "}
-            {brand.role}.
+            {brand.role}, {brand.brokerage}.
           </p>
           <div className="flex items-center gap-6">
             <a href="#" className={linkClass}>

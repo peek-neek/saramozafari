@@ -212,6 +212,11 @@ export function Hero() {
                 </span>
               </span>
             </span>
+            {/* Brokerage as a caption on the card's white border, so the
+                frosted strip stays slim and the portrait stays visible. */}
+            <span className="block px-1 pt-1.5 pb-0.5 text-xs leading-snug text-neutral-600">
+              {brand.brokerage}
+            </span>
           </m.a>
         </div>
       </div>
